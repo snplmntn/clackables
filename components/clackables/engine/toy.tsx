@@ -118,6 +118,7 @@ function mount<S>(def: ToyDef<S>, stage: HTMLElement, live: () => Live, color?: 
   let applied = quality;
   let width = 0;
   let height = 0;
+  let roaming = false;
   const resize = () => {
     width = stage.clientWidth;
     height = stage.clientHeight;
@@ -125,8 +126,17 @@ function mount<S>(def: ToyDef<S>, stage: HTMLElement, live: () => Live, color?: 
     applied = quality;
     const dpr = Math.max(0.75, Math.min(2, devicePixelRatio || 1) * quality);
     renderer.setPixelRatio(dpr);
-    renderer.setSize(width, height, false);
+    // a toy being thrown about is drawn over the whole [data-roam] panel it sits in, not cut off at its own box
+    const panel = roaming ? stage.closest("[data-roam]") : null;
+    const box = stage.getBoundingClientRect();
+    const r = panel?.getBoundingClientRect() ?? box;
+    const [left, top, w, h] = panel ? [r.left - box.left, r.top - box.top, r.width, r.height] : [0, 0, width, height];
+    stage.style.overflow = panel ? "visible" : "hidden";
+    canvas.style.cssText = `position:absolute;left:${left}px;top:${top}px;width:${w}px;height:${h}px;pointer-events:none`;
+    renderer.setSize(w, h, false);
     cam.aspect = width / height;
+    if (panel) cam.setViewOffset(width, height, left, top, w, h);
+    else cam.clearViewOffset();
     const half = Math.tan((fov * Math.PI) / 360);
     cam.position.copy(at).addScaledVector(from, Math.max(view.h / 2 / half, view.w / 2 / (half * cam.aspect)));
     cam.lookAt(at);
@@ -161,7 +171,7 @@ function mount<S>(def: ToyDef<S>, stage: HTMLElement, live: () => Live, color?: 
   const onToy = (x: number, y: number) => {
     const r = canvas.getBoundingClientRect();
     v.copy(at).add(pull.off).project(cam);
-    const rad = Math.max(36, ((r.height * cam.zoom) / view.h) * (def.drag === "hold" ? Math.max(view.w, view.h) * 0.46 : Math.min(view.w, view.h) * 0.42));
+    const rad = Math.max(36, ((height * cam.zoom) / view.h) * (def.drag === "hold" ? Math.max(view.w, view.h) * 0.46 : Math.min(view.w, view.h) * 0.42));
     return Math.hypot(x - (r.left + ((v.x + 1) / 2) * r.width), y - (r.top + ((1 - v.y) / 2) * r.height)) < rad;
   };
   const presses = def.drag === "press" || def.drag === "hold";
@@ -302,10 +312,14 @@ function mount<S>(def: ToyDef<S>, stage: HTMLElement, live: () => Live, color?: 
     const elapsed = last ? (now - last) / 1000 : 0;
     last = now;
     pace(elapsed);
-    if (applied !== quality) resize();
     const dt = Math.min(0.05, elapsed);
     time += dt;
     stepInput(dt);
+    const away = def.drag === "throw" && (press !== null || pull.off.length() > view.h * 0.01 || pull.vel.length() > view.h * 0.05);
+    if (applied !== quality || away !== roaming) {
+      roaming = away;
+      resize();
+    }
     const busy = actAs(canvas, () => def.step(s, { time, dt, reduced, idle: reduced ? 0 : 1, tap: taps > 0, pointer: eyes, touch: touched ? touch : null, props: live().content, act: (value) => live().onAct?.(value), pull }));
     taps = 0;
     touched = touched && press !== null;
@@ -313,7 +327,7 @@ function mount<S>(def: ToyDef<S>, stage: HTMLElement, live: () => Live, color?: 
     renderer.render(made.kit.scene, cam);
     // reduced motion: the clock runs only while something the visitor started is still playing
     if (busy || press) awakeUntil = now + 1200;
-    if (visible && (!reduced || now < awakeUntil)) raf = requestAnimationFrame(tick);
+    if (visible && (!reduced || now < awakeUntil)) raf ||= requestAnimationFrame(tick); // a resize may have asked already
     else last = 0;
   };
   function wake() {

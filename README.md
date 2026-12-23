@@ -2,7 +2,7 @@
 
 [![Four Clackables 3D React components: a laptop, a keyboard key, a retro computer and a trophy](.github/banner.jpg)](https://clackables.com)
 
-**Clackables is a library of interactive 3D React components with sound.** Press them, turn them, throw them. This repository holds the 100 free ones, open source under the MIT licence. They are built on Three.js and TypeScript, take your brand colour, and install with one shadcn command.
+**Clackables is a library of interactive 3D React components with sound.** Press them, turn them, throw them. This repository holds the 143 free ones, open source under the MIT licence. They are built on Three.js and TypeScript, take your brand colour, and install with one shadcn command.
 
 **[Play with them all at clackables.com](https://clackables.com/browse)**
 
@@ -14,7 +14,7 @@ You need a React project that is set up for shadcn. This adds the rocket, its en
 npx shadcn@latest add https://clackables.com/r/rocket.json
 ```
 
-For another component, swap `rocket` for any id in [the list below](#all-100-free-3d-components).
+For another component, swap `rocket` for any id in [the list below](#all-143-free-3d-components).
 
 ### Install without shadcn
 
@@ -60,7 +60,7 @@ claude mcp add --transport http clackables https://clackables.com/mcp
 
 [Set up the MCP server in other tools](https://clackables.com/mcp).
 
-## All 100 free 3D components
+## All 143 free 3D components
 
 ### Portfolio
 
@@ -251,16 +251,59 @@ claude mcp add --transport http clackables https://clackables.com/mcp
 
 | Component | Id | What it does |
 | --- | --- | --- |
+| [Christmas tree](https://clackables.com/c/christmas-tree) | `christmas-tree` | Lights up |
 | [Bauble](https://clackables.com/c/bauble) | `bauble` | Swings and shines |
 | [Candy cane](https://clackables.com/c/candy-cane) | `candy-cane` | Spins its stripes |
 | [New Year countdown](https://clackables.com/c/new-year-countdown) | `new-year-countdown` | Counts to midnight on New Year's Eve |
+| [Advent calendar](https://clackables.com/c/advent-calendar) | `advent-calendar` | Opens today's door |
 | [Parol](https://clackables.com/c/parol) | `parol` | A Filipino star lantern that lights in patterns |
 | [Fairy lights](https://clackables.com/c/fairy-lights) | `fairy-lights` | Twinkle in your colours |
 | [Snowman](https://clackables.com/c/snowman) | `snowman` | Tips its hat |
 | [Santa hat](https://clackables.com/c/santa-hat) | `santa-hat` | Bounces its bobble |
+| [Christmas stocking](https://clackables.com/c/christmas-stocking) | `christmas-stocking` | Fills with gifts |
+| [Sleigh](https://clackables.com/c/sleigh) | `sleigh` | Glides off and returns |
+| [Reindeer](https://clackables.com/c/reindeer) | `reindeer` | Leaps |
+| [Wreath](https://clackables.com/c/wreath) | `wreath` | Its bow shakes and berries glow |
+| [Gingerbread house](https://clackables.com/c/gingerbread-house) | `gingerbread-house` | Lights its windows |
+| [Christmas cracker](https://clackables.com/c/christmas-cracker) | `christmas-cracker` | Pulls apart with a snap |
+| [Star topper](https://clackables.com/c/star-topper) | `star-topper` | Spins and shines |
+| [Fireplace](https://clackables.com/c/fireplace) | `fireplace` | Crackles to life |
+| [Hot cocoa](https://clackables.com/c/hot-cocoa) | `hot-cocoa` | Melts its marshmallows |
+| [Gift sack](https://clackables.com/c/gift-sack) | `gift-sack` | Spills presents |
+| [Chimney](https://clackables.com/c/chimney) | `chimney` | A present drops in |
 | [Jingle bells](https://clackables.com/c/jingle-bells) | `jingle-bells` | Shake and ring |
+| [Christmas card](https://clackables.com/c/christmas-card) | `christmas-card` | Opens to your message |
+| [Letter to Santa](https://clackables.com/c/letter-to-santa) | `letter-to-santa` | Folds and flies off |
+| [Present stack](https://clackables.com/c/present-stack) | `present-stack` | Hops one by one |
+| [Mistletoe](https://clackables.com/c/mistletoe) | `mistletoe` | Swings and sparkles |
 | [Snowflake](https://clackables.com/c/snowflake) | `snowflake` | Spins into a new pattern |
+| [Sled](https://clackables.com/c/sled) | `sled` | Races down a slope |
+| [Ice skates](https://clackables.com/c/ice-skates) | `ice-skates` | Carve a line |
+| [Skis](https://clackables.com/c/skis) | `skis` | Jump and land |
+| [Winter boots](https://clackables.com/c/winter-boots) | `winter-boots` | Stomp off the snow |
+| [Mittens](https://clackables.com/c/mittens) | `mittens` | Clap |
+| [Christmas jumper](https://clackables.com/c/christmas-jumper) | `christmas-jumper` | Lights up its pattern |
+| [Roast turkey](https://clackables.com/c/roast-turkey) | `roast-turkey` | Lifts its silver lid |
+| [Christmas pudding](https://clackables.com/c/christmas-pudding) | `christmas-pudding` | Catches a blue flame |
+| [Yule log](https://clackables.com/c/yule-log) | `yule-log` | Gets a dusting of sugar |
+| [Market stall](https://clackables.com/c/market-stall) | `market-stall` | Opens its shutters |
+| [Snowy cabin](https://clackables.com/c/snowy-cabin) | `snowy-cabin` | Lights up and smokes |
+| [Ski lift](https://clackables.com/c/ski-lift) | `ski-lift` | Carries its chairs |
+| [Snow plough](https://clackables.com/c/snow-plough) | `snow-plough` | Clears the road |
+| [Ice rink](https://clackables.com/c/ice-rink) | `ice-rink` | A skater does a spin |
+| [North Pole sign](https://clackables.com/c/north-pole-sign) | `north-pole-sign` | Points to your places |
+| [Nice list](https://clackables.com/c/nice-list) | `nice-list` | Unrolls to your names |
+| [Tree on a car](https://clackables.com/c/tree-on-a-car) | `tree-on-a-car` | Drives home |
+| [Year numbers](https://clackables.com/c/year-numbers) | `year-numbers` | Roll over to the new year |
+| [Midnight ball](https://clackables.com/c/midnight-ball) | `midnight-ball` | Drops and lights up |
+| [Champagne tower](https://clackables.com/c/champagne-tower) | `champagne-tower` | Fills from the top |
 | [Sparkler](https://clackables.com/c/sparkler) | `sparkler` | Burns and throws sparks |
+| [Firecrackers](https://clackables.com/c/firecrackers) | `firecrackers` | Go off in a string |
+| [Party hat](https://clackables.com/c/party-hat) | `party-hat` | Pops up with streamers |
+| [Party horn](https://clackables.com/c/party-horn) | `party-horn` | Unrolls and toots |
+| [Fortune cookie](https://clackables.com/c/fortune-cookie) | `fortune-cookie` | Cracks to your message |
+| [Lucky envelope](https://clackables.com/c/lucky-envelope) | `lucky-envelope` | Opens to gold coins |
+| [Clock tower](https://clackables.com/c/clock-tower) | `clock-tower` | Strikes twelve |
 
 ## Questions
 
@@ -286,7 +329,7 @@ From short CC0 recordings by Freesound contributors and Kenney, and from sounds 
 
 ### What is the difference between free and Pro?
 
-These 100 are free and open source. [Clackables Pro](https://clackables.com/pricing) adds 250 more, and every new one, for one payment. Pro code is not in this repository.
+These 143 are free and open source. [Clackables Pro](https://clackables.com/pricing) adds 207 more, and every new one, for one payment. Pro code is not in this repository.
 
 ## Guides
 

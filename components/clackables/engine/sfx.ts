@@ -96,7 +96,8 @@ export function actAs<T>(toy: object, run: () => T): T {
   }
 }
 
-function unlock() {
+function unlock(e: Event) {
+  if (!e.isTrusted) return; // only a real press may start sound
   if (!ctx) {
     ctx = new AudioContext();
     out = ctx.createGain();
