@@ -75,8 +75,11 @@ export const rosso = defineToy({
       away: false,
     };
   },
-  step(s, { time, dt, reduced, idle, tap, pointer, pull }) {
-    if (tap) s.revAt = time;
+  step(s, { time, dt, reduced, idle, tap, pointer, pull, act }) {
+    if (tap) {
+      s.revAt = time;
+      act();
+    }
     const t = time - s.revAt;
     const revving = t < REV;
     const power = revving ? track(t, [[0, 0], [0.14, 0.35], [0.24, 0.3], [0.4, 1], [0.75, 0.8], [REV, 0]]) : 0;

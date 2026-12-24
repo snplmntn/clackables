@@ -55,10 +55,10 @@ To run your own code when someone uses it, pass `onAct` from a client component:
 Clackables has an MCP server, so an AI coding tool can search the library and add components for you. In Claude Code:
 
 ```bash
-claude mcp add --transport http clackables https://clackables.com/mcp
+claude mcp add --transport http clackables https://clackables.com/mcp && claude mcp login clackables
 ```
 
-[Set up the MCP server in other tools](https://clackables.com/mcp).
+Your browser opens. Sign in for free and press Allow. [Set it up in Cursor or Codex](https://clackables.com/mcp).
 
 ## All 143 free 3D components
 

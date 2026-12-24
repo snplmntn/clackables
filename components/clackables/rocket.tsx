@@ -105,12 +105,13 @@ export const rocket = defineToy({
       shed: 0,
     };
   },
-  step(s, { time, dt, reduced, idle, tap, pointer }) {
+  step(s, { time, dt, reduced, idle, tap, pointer, act }) {
     let t = time - s.from;
     if (tap && !(t < DONE)) {
       s.from = time;
       s.fired = 0;
       t = 0;
+      act();
     } else if (tap) blip(330, { dur: 0.06, gain: 0.05 });
     const flying = t < DONE;
     const travel = reduced ? 0 : 1;

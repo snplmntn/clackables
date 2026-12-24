@@ -49,15 +49,17 @@ export const headphones = defineToy({
     kit.ground(-0.1);
     return { float, band, sides, loop: null as Loop | null, on: false, since: 0, beat: 0, flex: new Spring(0, 150, 8), lift: new Spring(0, 90, 10) };
   },
-  step(s, { time, dt, reduced, idle, tap, pointer }) {
+  step(s, { time, dt, reduced, idle, tap, pointer, act }) {
     const move = reduced ? 0 : 1;
     // the beat ends after a few bars; without sound, the same length by the clock
     if (s.on && (s.loop ? !s.loop.playing() : (time - s.since) / STEP > LOOP_STEPS)) {
       s.on = false;
       s.loop = null;
+      act(false);
     }
     if (tap) {
       s.on = !s.on;
+      act(s.on);
       play("switch", { rate: 1.2 });
       s.flex.v += 2.2 * move;
       if (s.on) {

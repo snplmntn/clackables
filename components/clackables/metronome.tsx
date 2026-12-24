@@ -89,6 +89,7 @@ export const metronome = defineToy({
     }
     if (tap) {
       s.on = !s.on;
+      act(s.v);
       s.since = time;
       hit("latch", { size: 0.9, gain: 0.5 });
       if (s.on) Object.assign(s, { beat: 0.5, count: 0 }); // it leaves from upright
